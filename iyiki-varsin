@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>İyiki Varsın</title>
+<style>
+  body {
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(to bottom, #ffe5f0, #ffb3c6);
+    font-family: 'Arial', sans-serif;
+    overflow-x: hidden;
+    height: 100vh;
+    position: relative;
+  }
+  .heart {
+    position: absolute;
+    color: red;
+    pointer-events: none;
+    animation: fall linear infinite;
+  }
+  @keyframes fall {
+    0% { transform: translateY(-50px) rotate(0deg); }
+    100% { transform: translateY(100vh) rotate(360deg); }
+  }
+  .main-heart {
+    font-size: 350px;
+    color: #ff0000;
+    text-align: center;
+    margin-top: 20vh;
+    animation: beat 1s infinite;
+    text-shadow: 0 0 10px #ff5c5c;
+    position: relative;
+    display: block;
+  }
+  @keyframes beat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+  }
+  .love-text {
+    text-align: center;
+    font-size: 36px;
+    color: #c70039;
+    text-shadow: 0 0 8px #ff5c5c;
+    margin-top: 20px;
+  }
+</style>
+</head>
+<body>
+
+<div class="main-heart">❤️</div>
+<div class="love-text">Seni Seviyorum</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const numHearts = 30;
+    const bodyHeight = window.innerHeight;
+
+    for (let i = 0; i < numHearts; i++) {
+      const heart = document.createElement('div');
+      heart.className = 'heart';
+      heart.textContent = '❤️';
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.top = Math.random() * -bodyHeight + 'px';
+      heart.style.fontSize = (Math.random() * 20 + 20) + 'px';
+      heart.style.animationDuration = (Math.random() * 3 + 3) + 's';
+      document.body.appendChild(heart);
+    }
+  });
+</script>
+
+</body>
+</html>
